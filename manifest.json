@@ -1,6 +1,1 @@
-{
-  "latestVersionCode": 3,
-  "apkUrl": "https://raw.githubusercontent.com/Igris40/igris-gba-channel/main/apk/IgrisGBA-v3.apk",
-  "sha256": "a97023b4878d0dc52626f66e280ac05b2cc632504e13cffe802424263c53adba",
-  "notes": "v3: channel address built in — Connect to Igris works out of the box."
-}
+{"apkUrl":"https://raw.githubusercontent.com/Igris40/igris-gba-channel/main/apk/IgrisGBA-v4.apk","latestVersionCode":4,"notes":"v4: Hide UI now hides the top bars too. Small floating button or Backbone L2 brings them back.","sha256":"450406182510507d65c12d037449bb631535453d3005f330f8dcf7d518c234f1"}
