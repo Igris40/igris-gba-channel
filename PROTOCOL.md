@@ -51,7 +51,11 @@ A JSON array of command objects. An empty array means nothing is queued.
   { "id": "<unique id>", "type": "save_state" },
   { "id": "<unique id>", "type": "load_state" },
   { "id": "<unique id>", "type": "set_fast_forward",
-    "payload": { "enabled": true, "speed": 2 } }
+    "payload": { "enabled": true, "speed": 2 } },
+  { "id": "<unique id>", "type": "deliver_rom",
+    "payload": { "name": "<file name>",
+      "url": "<absolute URL of the ROM file>",
+      "sha256": "<lowercase hex SHA-256 of the ROM file>" } }
 ]
 ```
 
@@ -62,8 +66,29 @@ Rules:
   same file is safe.
 - Command types in this deployment: `apply_cheat` (`payload.code`),
   `clear_cheats`, `save_state`, `load_state`, `set_fast_forward`
-  (`payload.enabled`, and `payload.speed`: 2 or 4).
+  (`payload.enabled`, and `payload.speed`: 2 or 4), and `deliver_rom`
+  (`payload.name`, `payload.url`, `payload.sha256`).
 - Unknown command types are ignored, not treated as errors.
+
+### deliver_rom
+
+Delivers a ROM file into the app's ROM library (the same folder ROM
+imports use), so the owner's agent can send games the owner has the
+right to use — homebrew, or the owner's own backups and modifications.
+
+- `payload.name` — the file name to save it under. Must be a plain file
+  name: path separators are rejected. Only names ending `.gba`, `.agb`,
+  `.bin` or `.zip` are accepted.
+- `payload.url` — where to download the file from (absolute URL, or
+  relative to the channel base).
+- `payload.sha256` — **mandatory.** The app computes the SHA-256 of the
+  downloaded file and refuses it on a missing checksum or any mismatch.
+- Downloads are capped at 64 MB; anything larger is refused.
+- A delivered ROM simply appears in the library. Delivery never
+  auto-loads a game and never interrupts one already running.
+- Like every command, a `deliver_rom` id is applied at most once; a
+  refused delivery is not consumed, so it can succeed on a later sync
+  once the publisher fixes the file or the checksum.
 
 ## Writing
 
