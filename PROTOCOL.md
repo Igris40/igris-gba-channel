@@ -45,11 +45,13 @@ A JSON array of command objects. An empty array means nothing is queued.
 
 ```json
 [
-  { "id": "<unique id>", "type": "apply_cheat", "code": "<cheat code>" },
+  { "id": "<unique id>", "type": "apply_cheat",
+    "payload": { "code": "<cheat code>" } },
   { "id": "<unique id>", "type": "clear_cheats" },
   { "id": "<unique id>", "type": "save_state" },
   { "id": "<unique id>", "type": "load_state" },
-  { "id": "<unique id>", "type": "set_fast_forward", "speed": 2 }
+  { "id": "<unique id>", "type": "set_fast_forward",
+    "payload": { "enabled": true, "speed": 2 } }
 ]
 ```
 
@@ -58,9 +60,9 @@ Rules:
 - Every command carries a unique `id`. The app applies each id at most
   once and remembers applied ids across restarts, so re-publishing the
   same file is safe.
-- Command types in this deployment: `apply_cheat` (field `code`),
+- Command types in this deployment: `apply_cheat` (`payload.code`),
   `clear_cheats`, `save_state`, `load_state`, `set_fast_forward`
-  (field `speed`: 1, 2, or 4).
+  (`payload.enabled`, and `payload.speed`: 2 or 4).
 - Unknown command types are ignored, not treated as errors.
 
 ## Writing
