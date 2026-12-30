@@ -34,3 +34,5 @@ Files here:
 - `apk/` — published builds referenced by the manifest
 - `PROTOCOL.md` — the full protocol specification
 - `channel-template.json` — a blank descriptor of this channel, for reuse
+- `source/` — the full app source (Kotlin shell, JNI bridge, build script),
+  published openly under MIT for owners and their agents to build on
